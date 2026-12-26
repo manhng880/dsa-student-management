@@ -1,6 +1,6 @@
 ===================================================================
 HỆ THỐNG QUẢN LÝ KẾT QUẢ HỌC TẬP SINH VIÊN
-Project học phần: Cấu trúc dữ liệu và Giải thuật (ET2100) - Đề tài 02
+Project học phần: Cấu trúc dữ liệu và Giải thuật (ET2100) - NHÓM 6
 ===================================================================
 
 1. GIỚI THIỆU PROJECT
@@ -35,21 +35,21 @@ Các chức năng chính của chương trình:
 -------------------------------------------------------------------
 Project được chia thành 2 phần chính theo nhánh Git:
 
-- Thành viên A (nhánh: feat/core-data)
+- Hồ Sỹ Hiếu 
   + File phụ trách: Student.h/.cpp, DynamicArray.h/.cpp, data/*.csv
   + Công việc: Thiết kế struct Student, công thức tính điểm TB và xếp
     loại; viết hàm đọc/ghi file CSV và tool sinh ngẫu nhiên 3 bộ dữ
     liệu (100, 1.000, 10.000 SV); cài đặt DynamicArray (thêm, sửa, xóa,
     hiển thị, thống kê xếp loại, tìm SV điểm cao nhất từng lớp).
 
-- Thành viên B (nhánh: feat/bst-algo)
+- Nguyễn Hữu Mạnh 
   + File phụ trách: BST.h/.cpp, Sorting.h/.cpp, Searching.h/.cpp
   + Công việc: Cài đặt cây BST (thêm, xóa, tìm theo mã SV, duyệt
     in-order, lọc khoảng điểm); cài đặt Selection Sort, Merge Sort,
     Quick Sort, hiển thị Top 10; cài đặt Linear Search, Binary Search
     và hàm đo hiệu năng <chrono>.
 
-- Cả nhóm (nhánh: main)
+- Chung
   + Ghép menu trong src/main.cpp, kiểm thử đồng bộ dữ liệu giữa
     DynamicArray và BST, chạy benchmark và viết báo cáo.
 
