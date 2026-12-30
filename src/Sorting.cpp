@@ -1,14 +1,16 @@
 #include "Sorting.h"
 #include <iostream>
+#include <cstdlib>
 
 bool compareStudents(const Student& a, const Student& b, SortCriteria criteria, bool ascending) {
-    bool less = false;
+    const Student& x = ascending ? a : b;
+    const Student& y = ascending ? b : a;
     switch (criteria) {
-        case BY_AVERAGE_SCORE: less = (a.averageScore < b.averageScore); break;
-        case BY_FULL_NAME:     less = (a.fullName < b.fullName); break;
-        case BY_STUDENT_ID:    less = (a.studentID < b.studentID); break;
+        case BY_AVERAGE_SCORE: return x.averageScore < y.averageScore;
+        case BY_FULL_NAME:     return x.fullName < y.fullName;
+        case BY_STUDENT_ID:    return x.studentID < y.studentID;
     }
-    return ascending ? less : !less;
+    return false;
 }
 
 static void swapStudent(Student& a, Student& b) {
@@ -43,7 +45,8 @@ static void merge(Student* arr, int left, int mid, int right, SortCriteria crite
 
     int i = 0, j = 0, k = left;
     while (i < n1 && j < n2) {
-        if (compareStudents(L[i], R[j], criteria, ascending)) {
+        // Bằng nhau thì lấy bên trái trước (sắp xếp ổn định)
+        if (!compareStudents(R[j], L[i], criteria, ascending)) {
             arr[k++] = L[i++];
         } else {
             arr[k++] = R[j++];
@@ -64,25 +67,21 @@ void mergeSort(Student* arr, int left, int right, SortCriteria criteria, bool as
     merge(arr, left, mid, right, criteria, ascending);
 }
 
-static int partition(Student* arr, int low, int high, SortCriteria criteria, bool ascending) {
-    Student pivot = arr[high];
-    int i = low - 1;
-    for (int j = low; j < high; ++j) {
-        if (compareStudents(arr[j], pivot, criteria, ascending)) {
-            ++i;
-            swapStudent(arr[i], arr[j]);
-        }
-    }
-    swapStudent(arr[i + 1], arr[high]);
-    return i + 1;
-}
-
+// Quick Sort chia 3 phần (nhỏ hơn, bằng, lớn hơn pivot), pivot ngẫu nhiên
 void quickSort(Student* arr, int low, int high, SortCriteria criteria, bool ascending) {
-    if (low < high) {
-        int pi = partition(arr, low, high, criteria, ascending);
-        quickSort(arr, low, pi - 1, criteria, ascending);
-        quickSort(arr, pi + 1, high, criteria, ascending);
+    if (low >= high) return;
+    Student pivot = arr[low + std::rand() % (high - low + 1)];
+    int lt = low, i = low, gt = high;
+    while (i <= gt) {
+        if (compareStudents(arr[i], pivot, criteria, ascending))
+            swapStudent(arr[lt++], arr[i++]);
+        else if (compareStudents(pivot, arr[i], criteria, ascending))
+            swapStudent(arr[i], arr[gt--]);
+        else
+            ++i;
     }
+    quickSort(arr, low, lt - 1, criteria, ascending);
+    quickSort(arr, gt + 1, high, criteria, ascending);
 }
 
 void displayTop10(Student* arr, int size) {
